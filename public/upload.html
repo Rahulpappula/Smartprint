@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>Send a file to print — PrintFree</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/upload.js" defer></script>
+  </head>
+  <body class="upload-page">
+    <header class="upload-topbar"><a class="brand" href="/"><span class="brand-mark">P</span><span>printfree<span class="brand-dot">.</span></span></a><span class="secure-pill"><span></span> PRIVATE SHOP UPLOAD</span></header>
+    <main class="upload-main">
+      <a class="back-link" href="/">← &nbsp;PrintFree</a>
+      <section class="upload-card">
+        <div class="upload-heading"><span class="upload-icon">↑</span><span class="eyebrow">CUSTOMER FILE UPLOAD</span><h1 id="upload-title">Send a file to print.</h1><p id="upload-shop-note">Choose your files and print options. Your shop will review the request before printing.</p></div>
+        <form id="upload-form">
+          <label class="file-drop" for="print-file"><span class="file-drop-icon">↑</span><span><b id="file-name">Choose a file to print</b><small>PDF, JPG or PNG · Up to 25 MB</small></span><span class="browse-button">Browse files</span></label>
+          <input id="print-file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+          <div class="field-row">
+            <div class="field"><label for="copies">Number of copies</label><input id="copies" name="copies" type="number" min="1" max="100" value="1" required></div>
+            <div class="field"><label for="paper-size">Paper size</label><select id="paper-size" name="paperSize"><option value="A4">A4</option><option value="A3">A3</option><option value="Letter">Letter</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="print-mode">Print color</label><select id="print-mode" name="printMode"><option value="black-and-white">Black &amp; white</option><option value="color">Color</option></select></div>
+            <div class="field"><label for="print-sides">Print sides</label><select id="print-sides" name="sides"><option value="single">Single-sided</option><option value="double">Double-sided</option></select></div>
+          </div>
+          <div class="form-divider"><span>YOUR DETAILS <small>OPTIONAL</small></span></div>
+          <div class="field-row">
+            <div class="field"><label for="customer-name">Your name</label><input id="customer-name" name="customerName" type="text" maxlength="80" autocomplete="name" placeholder="Name"></div>
+            <div class="field"><label for="customer-phone">Phone number</label><input id="customer-phone" name="customerPhone" type="tel" maxlength="32" autocomplete="tel" placeholder="For order questions"></div>
+          </div>
+          <div class="field"><label for="print-notes">Notes for the shop</label><textarea id="print-notes" name="notes" rows="3" maxlength="500" placeholder="Anything else the shop should know?"></textarea></div>
+          <p id="upload-error" class="form-error" role="alert"></p>
+          <button id="upload-submit" class="button button-primary button-full" type="submit">Send print request <span aria-hidden="true">→</span></button>
+          <p class="privacy-note">Your file is sent directly to this shop's private print queue.</p>
+        </form>
+        <section id="upload-success" class="success-panel" hidden><span class="success-check">✓</span><span class="eyebrow">REQUEST RECEIVED</span><h2>You're in the queue.</h2><p>Your shop has your file and print preferences. Show this request number when you arrive.</p><div class="order-reference">REQUEST NUMBER <b id="order-reference"></b></div><a class="button button-dark button-full" href="/">Done</a></section>
+      </section>
+      <footer class="upload-footer">Powered by <a href="/">PrintFree</a> · Your local print shop, made simple.</footer>
+    </main>
+  </body>
+</html>

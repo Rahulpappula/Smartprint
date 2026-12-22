@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: printfree
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: printfree-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PRINTF_DATA_DIR
+        value: /var/data/data
+      - key: PRINTF_UPLOAD_DIR
+        value: /var/data/uploads
